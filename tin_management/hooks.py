@@ -4,7 +4,17 @@ app_publisher = "Yusril Mahendri"
 app_description = "Tin Trading Management System for ERPNext"
 app_email = "yusrilmahendri.yusril@gmail.com"
 app_license = "mit"
-
+required_apps = ["erpnext"]
+after_install = (
+    "tin_management.setup.custom_fields.setup_custom_fields"
+)
+after_migrate = (
+    "tin_management.setup.custom_fields.setup_custom_fields"
+)
+doctype_js = {
+    "Purchase Receipt": "public/js/stock_transaction.js",
+    "Delivery Note": "public/js/stock_transaction.js",
+}
 # Apps
 # ------------------
 
