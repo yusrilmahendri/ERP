@@ -1,4 +1,7 @@
 from frappe.custom.doctype.custom_field.custom_field import (create_custom_fields)
+from tin_management.setup.database_indexes import (
+    setup_database_indexes,
+)
 
 def get_weight_fields():
     return [
@@ -7,6 +10,8 @@ def get_weight_fields():
             "label": "Tin Weight Measurement",
             "fieldtype": "Section Break",
             "insert_after": "weight_uom",
+            "search_index": 1,
+            "no_copy": 1,
         },
         {
             "fieldname": "custom_tin_weight_record",
@@ -68,5 +73,7 @@ def setup_custom_fields():
         custom_fields,
         update=True
     )
+
+    setup_database_indexes()
 
     print("Tin Weight Custom Fields setup completed.")

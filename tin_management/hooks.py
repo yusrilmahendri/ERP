@@ -5,6 +5,9 @@ app_description = "Tin Trading Management System for ERPNext"
 app_email = "yusrilmahendri.yusril@gmail.com"
 app_license = "mit"
 required_apps = ["erpnext"]
+before_install = (
+    "tin_management.setup.roles.setup_roles"
+)
 after_install = (
     "tin_management.setup.custom_fields.setup_custom_fields"
 )
@@ -14,6 +17,20 @@ after_migrate = (
 doctype_js = {
     "Purchase Receipt": "public/js/stock_transaction.js",
     "Delivery Note": "public/js/stock_transaction.js",
+}
+doc_events = {
+    "Purchase Receipt": {
+        "validate": (
+            "tin_management.events.stock_transaction."
+            "validate_weight_records"
+        )
+    },
+    "Delivery Note": {
+        "validate": (
+            "tin_management.events.stock_transaction."
+            "validate_weight_records"
+        )
+    }
 }
 # Apps
 # ------------------

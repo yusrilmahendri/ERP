@@ -1,6 +1,7 @@
 [pre_model_sync]
-# Patches added in this section will be executed before doctypes are migrated
-# Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
+# Patches executed before DocType synchronization
+
+tin_management.patches.v0_0_1.create_tin_roles
 
 [post_model_sync]
-# Patches added in this section will be executed after doctypes are migrated
+# Patches executed after DocType synchronization
