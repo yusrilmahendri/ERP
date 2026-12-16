@@ -32,11 +32,19 @@ doc_events = {
         )
     }
 }
+add_to_apps_screen = [
+    {
+        "name": "tin_management",
+        "logo": "/assets/tin_management/images/logo.svg",
+        "title": "Tin Management",
+        "route": "/desk/tin-management",
+        "sequence_id": 30,
+    }
+]
 # Apps
 # ------------------
 
 # required_apps = []
-
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
 # 	{

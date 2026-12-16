@@ -1,0 +1,13 @@
+{
+ "creation": "2026-12-15 18:46:17.658201",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "modified": "2026-12-15 18:46:17.658201",
+ "modified_by": "Administrator",
+ "module": "Tin Management",
+ "name": "Tin Inventory Balance",
+ "owner": "Administrator",
+ "source_name": "Tin Inventory Balance",
+ "timeseries": 1
+}
