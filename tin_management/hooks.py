@@ -71,7 +71,9 @@ add_to_apps_screen = [
 # include js, css files in header of desk.html
 # app_include_css = "/assets/tin_management/css/tin_management.css"
 # app_include_js = "/assets/tin_management/js/tin_management.js"
-
+app_include_js = [
+    "/assets/tin_management/js/workspace.js"
+]
 # include js, css files in header of web template
 # web_include_css = "/assets/tin_management/css/tin_management.css"
 # web_include_js = "/assets/tin_management/js/tin_management.js"
