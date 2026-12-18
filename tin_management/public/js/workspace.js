@@ -38,11 +38,62 @@ const WIDGET_TYPES = {
     }
 };
 
+const WIDGET_ROLE_POLICIES = {
+    number_card: {
+        "Current Stock (Kg)": [
+            "Tin Warehouse Manager",
+            "Tin Warehouse Staff"
+        ]
+    }
+};
+
+
+function is_widget_role_allowed(
+    block,
+    roles = [],
+    user = "",
+    normalize = value => value
+) {
+    const config = WIDGET_TYPES[block.type];
+
+    if (!config) {
+        return true;
+    }
+
+    const widget_name = block.data?.[config.field];
+
+    const policies = WIDGET_ROLE_POLICIES[block.type];
+
+    if (!policies) {
+        return true;
+    }
+
+    const policy = Object.entries(policies).find(
+        ([name]) =>
+            normalize(name) === normalize(widget_name)
+    );
+
+    if (!policy) {
+        return true;
+    }
+
+    if (user === "Administrator") {
+        return true;
+    }
+
+    const allowed_roles = policy[1];
+
+    return allowed_roles.some(
+        role => roles.includes(role)
+    );
+}
 
 function is_widget_allowed(
     block,
     page_data,
-    normalize = value => value
+    normalize,
+    roles,
+    user = ""
 ) {
     const config = WIDGET_TYPES[block.type];
 
@@ -64,17 +115,31 @@ function is_widget_allowed(
         return false;
     }
 
-    return allowed_widgets.some(widget => {
-        return normalize(widget.label) ===
-            normalize(widget_name);
-    });
+    const has_widget_permission =
+        allowed_widgets.some(widget => {
+            return normalize(widget.label) ===
+                normalize(widget_name);
+        });
+
+    if (!has_widget_permission) {
+        return false;
+    }
+
+    return is_widget_role_allowed(
+        block,
+        roles,
+        user,
+        normalize
+    );
 }
 
 
 function filter_workspace_sections(
     blocks,
     page_data,
-    normalize = value => value
+    normalize = value => value,
+    roles = [],
+    user = ""
 ) {
     const sections = [];
 
@@ -105,7 +170,9 @@ function filter_workspace_sections(
             is_widget_allowed(
                 block,
                 page_data,
-                normalize
+                normalize,
+                roles,
+                user
             )
         ) {
             current_section.widgets.push(block);
@@ -169,6 +236,7 @@ if (
     module.exports
 ) {
     module.exports = {
+        is_widget_role_allowed,
         is_widget_allowed,
         filter_workspace_sections,
         reflow_workspace_layout
@@ -251,11 +319,19 @@ function install_workspace_extension() {
                     __(String(value ?? ""))
                 );
 
+
+            const roles = Array.isArray(frappe.user_roles) ? frappe.user_roles : [];
+            const user = frappe.session?.user || "";
+                       console.log("[TIN DEBUG] Current User:", user);
+            console.log("[TIN DEBUG] User Roles:", roles);
+
             const filtered =
                 filter_workspace_sections(
                     this.content,
                     this.page_data,
-                    normalize
+                    normalize,
+                    roles,
+                    user
                 );
 
             this.content =

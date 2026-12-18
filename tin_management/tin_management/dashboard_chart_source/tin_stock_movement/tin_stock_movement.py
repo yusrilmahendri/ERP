@@ -67,7 +67,7 @@ def get_movement_entries(filters, from_date, to_date):
         [from_date, to_date],
     ]
 
-    return frappe.get_list(
+    return frappe.get_all(
         "Stock Ledger Entry",
         fields=[
             "posting_date",

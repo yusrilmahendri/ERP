@@ -4,12 +4,18 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate, nowdate
 from frappe.utils.dateutils import get_from_date_from_timespan
-
+from tin_management.tin_management.report.tin_stock_quantity_report.tin_stock_quantity_report import (
+    validate_access,
+)
 
 WEIGHT_PRECISION = 3
 MAX_RANGE_DAYS = 366
 SUPPORTED_UOM = "Kg"
-
+STOCK_SCOPE = {
+    "company": "PT Timah Tbk",
+    "warehouse": "Gudang Timah - PTT",
+    "item_code": "TIN-001",
+}
 
 @frappe.whitelist()
 def get(
@@ -140,6 +146,8 @@ def resolve_date_range(
 def validate_filters(filters):
     """Validate filter values and document permissions."""
 
+    validate_access()
+
     if not isinstance(filters, dict):
         frappe.throw(_("Invalid chart filters."))
 
@@ -172,6 +180,14 @@ def validate_filters(filters):
 
         validated[fieldname] = value
 
+    # Validate permitted stock scope.
+    for fieldname, expected in STOCK_SCOPE.items():
+        if validated.get(fieldname) != expected:
+            frappe.throw(
+                _("Selected stock scope is not permitted."),
+                frappe.PermissionError,
+            )
+
     warehouse = frappe.get_doc(
         "Warehouse",
         validated.warehouse,
@@ -202,15 +218,7 @@ def validate_filters(filters):
             _("Only Kg stock UOM is currently supported.")
         )
 
-    frappe.has_permission(
-        doctype="Stock Ledger Entry",
-        ptype="read",
-        throw=True,
-        ignore_share_permissions=True,
-    )
-
     return validated
-
 
 def get_base_filters(filters):
     """Return common Stock Ledger filters."""
@@ -234,7 +242,7 @@ def get_opening_balance(filters, from_date):
         from_date,
     ]
 
-    entries = frappe.get_list(
+    entries = frappe.get_all(
         "Stock Ledger Entry",
         fields=["qty_after_transaction"],
         filters=ledger_filters,
@@ -264,7 +272,7 @@ def get_stock_entries(filters, from_date, to_date):
         [from_date, to_date],
     ]
 
-    return frappe.get_list(
+    return frappe.get_all(
         "Stock Ledger Entry",
         fields=[
             "posting_date",

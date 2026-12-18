@@ -143,3 +143,159 @@ console.log(
 console.log(
     "PASS: All workspace tests completed"
 );
+
+const {
+    is_widget_role_allowed,
+    is_widget_allowed
+} = require(
+    "../../tin_management/public/js/workspace.js"
+);
+
+const stock_card = {
+    type: "number_card",
+    data: {
+        number_card_name: "Current Stock (Kg)",
+        col: 4
+    }
+};
+
+const stock_page_data = {
+    number_cards: {
+        items: [
+            { label: "Current Stock (Kg)" }
+        ]
+    }
+};
+
+const identity = value => value;
+
+// Test 1: Warehouse Manager
+assert.equal(
+    is_widget_role_allowed(
+        stock_card,
+        ["Tin Warehouse Manager"]
+    ),
+    true
+);
+
+console.log("PASS: Warehouse Manager allowed");
+
+// Test 2: Warehouse Staff
+assert.equal(
+    is_widget_role_allowed(
+        stock_card,
+        ["Tin Warehouse Staff"]
+    ),
+    true
+);
+
+console.log("PASS: Warehouse Staff allowed");
+
+// Test 3: Purchase Staff
+assert.equal(
+    is_widget_role_allowed(
+        stock_card,
+        ["Tin Purchase Staff"]
+    ),
+    false
+);
+
+console.log("PASS: Purchase Staff restricted");
+
+// Test 4: Administrator
+assert.equal(
+    is_widget_role_allowed(
+        stock_card,
+        [],
+        "Administrator"
+    ),
+    true
+);
+
+console.log("PASS: Administrator allowed");
+
+// Test 5: Missing Role
+assert.equal(
+    is_widget_role_allowed(stock_card),
+    false
+);
+
+console.log("PASS: Missing role restricted");
+
+// Test 6: Existing permission preserved
+assert.equal(
+    is_widget_allowed(
+        stock_card,
+        { number_cards: { items: [] } },
+        identity,
+        ["Tin Warehouse Manager"]
+    ),
+    false
+);
+
+console.log("PASS: Existing permission preserved");
+
+// Test 7: Combined permission
+assert.equal(
+    is_widget_allowed(
+        stock_card,
+        stock_page_data,
+        identity,
+        ["Tin Warehouse Staff"]
+    ),
+    true
+);
+
+console.log("PASS: Combined permission allowed");
+
+// Test 8: Unauthorized role integration
+assert.equal(
+    is_widget_allowed(
+        stock_card,
+        stock_page_data,
+        identity,
+        ["Tin Purchase Staff"]
+    ),
+    false
+);
+
+console.log("PASS: Unauthorized widget restricted");
+
+// Test 9: Widget without policy
+assert.equal(
+    is_widget_role_allowed(
+        {
+            type: "number_card",
+            data: {
+                number_card_name: "Total Weighing Records"
+            }
+        },
+        ["Tin Purchase Staff"]
+    ),
+    true
+);
+
+console.log("PASS: Unrestricted widget preserved");
+
+// Test 10: Empty section filtering
+const restricted_section = [
+    {
+        type: "header",
+        data: { text: "Stock Overview", col: 12 }
+    },
+    stock_card
+];
+
+assert.deepEqual(
+    filter_workspace_sections(
+        restricted_section,
+        stock_page_data,
+        identity,
+        ["Tin Purchase Staff"]
+    ),
+    []
+);
+
+console.log("PASS: Restricted section removed");
+
+console.log("PASS: All Widget Role Policy tests completed");

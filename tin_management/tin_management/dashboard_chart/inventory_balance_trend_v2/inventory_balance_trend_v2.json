@@ -5,18 +5,26 @@
  "currency": "",
  "docstatus": 0,
  "doctype": "Dashboard Chart",
- "filters_json": "null",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{\n \"company\": \"PT Timah Tbk\",\n \"item_code\": \"TIN-001\",\n \"warehouse\": \"Gudang Timah - PTT\"\n}",
  "group_by_type": "Count",
  "idx": 0,
  "is_public": 0,
  "is_standard": 1,
- "modified": "2026-12-15 20:28:04.269435",
+ "modified": "2026-12-18 08:06:43.377438",
  "modified_by": "Administrator",
  "module": "Tin Management",
  "name": "Inventory Balance Trend V2",
  "number_of_groups": 0,
  "owner": "Administrator",
- "roles": [],
+ "roles": [
+  {
+   "role": "Tin Warehouse Manager"
+  },
+  {
+   "role": "Tin Warehouse Staff"
+  }
+ ],
  "show_values_over_chart": 0,
  "source": "Tin Inventory Balance",
  "time_interval": "Daily",
