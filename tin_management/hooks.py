@@ -316,3 +316,58 @@ app_include_js = [
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# Fixtures
+# ------------------
+
+fixtures = [
+    {
+        "dt": "Dashboard Chart",
+        "filters": [
+            ["name", "in", [
+                "Inventory Balance Trend V2",
+                "Incoming & Outgoing Stock V2",
+                "Daily Weighing Volume",
+                "Weight Distribution by Item",
+                "Daily Sales Revenue",
+                "Daily Purchase Value",
+                "Daily Cash Inflow",
+                "Daily Cash Outflow",
+                "Daily Gross Profit Trend",
+            ]],
+            ["is_standard", "=", 0],
+        ],
+    },
+    {
+        "dt": "Number Card",
+        "filters": [
+            ["name", "in", [
+                "Inventory Value",
+                "Total Weighing Records",
+                "Total Net Weight (Kg)",
+                "Current Stock (Kg)",
+                "Outstanding Receivable",
+                "Outstanding Payable",
+                "Sales Revenue (MTD)",
+                "Total COGS (MTD)",
+                "Gross Profit (MTD)",
+                "Gross Profit Margin (MTD)",
+            ]],
+            ["is_standard", "=", 0],
+        ],
+    },
+]
+# Report Permissions
+
+fixtures += [
+    {
+        "dt": "Custom Role",
+        "filters": [
+            ["report", "in", [
+                "Stock Balance",
+                "Stock Ledger",
+                "VAT Audit Report",
+                "UAE VAT 201",
+            ]],
+        ],
+    },
+]

@@ -1,10 +1,17 @@
-
 import frappe
 
 
 TIN_ROLES = (
     "Tin Weighing Operator",
     "Tin Weighing Supervisor",
+    "Tin Warehouse Staff",
+    "Tin Warehouse Manager",
+    "Tin Purchase Staff",
+    "Tin Purchase Manager",
+    "Tin Sales Staff",
+    "Tin Sales Manager",
+    "Tin Finance Staff",
+    "Tin Finance Manager",
 )
 
 
