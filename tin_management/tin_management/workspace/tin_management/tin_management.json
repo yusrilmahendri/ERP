@@ -1,0 +1,151 @@
+{
+ "charts": [
+  {
+   "chart_name": "Daily Sales Revenue",
+   "label": "Daily Sales Revenue"
+  },
+  {
+   "chart_name": "Daily Gross Profit Trend",
+   "label": "Daily Gross Profit Trend"
+  },
+  {
+   "chart_name": "Inventory Balance Trend V2",
+   "label": "Inventory Balance Trend V2"
+  },
+  {
+   "chart_name": "Daily Purchase Value",
+   "label": "Daily Purchase Value"
+  },
+  {
+   "chart_name": "Incoming & Outgoing Stock V2",
+   "label": "Incoming & Outgoing Stock V2"
+  },
+  {
+   "chart_name": "Daily Cash Inflow",
+   "label": "Daily Cash Inflow"
+  },
+  {
+   "chart_name": "Daily Weighing Volume",
+   "label": "Daily Weighing Volume"
+  },
+  {
+   "chart_name": "Weight Distribution by Item",
+   "label": "Weight Distribution by Item"
+  },
+  {
+   "chart_name": "Daily Cash Outflow",
+   "label": "Daily Cash Outflow"
+  }
+ ],
+ "content": "[{\"id\": \"IVxuJ1mUam\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\u003cb\\u003eOperational Overview\\u003c/b\\u003e\", \"col\": 12}}, {\"id\": \"Da7lWCYv_A\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Weighing Records\", \"col\": 6}}, {\"id\": \"FrVXVm-8he\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Net Weight (Kg)\", \"col\": 6}}, {\"id\": \"Vtra0QnOc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Current Stock (Kg)\", \"col\": 6}}, {\"id\": \"R6utBiDE6f\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inventory Value\", \"col\": 6}}, {\"id\": \"viRWz14eyR\", \"type\": \"paragraph\", \"data\": {\"text\": \"Weighing Analytics\", \"col\": 12}}, {\"id\": \"n0S4SUp69E\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Weighing Volume\", \"col\": 12}}, {\"id\": \"5J8qWGqYQ-\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Weight Distribution by Item\", \"col\": 12}}, {\"id\": \"wYPnXlckI8\", \"type\": \"paragraph\", \"data\": {\"text\": \"Inventory Analytics\", \"col\": 12}}, {\"id\": \"Zw3Z9I4LbB\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Incoming & Outgoing Stock V2\", \"col\": 12}}, {\"id\": \"pU2Kl9IGrp\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inventory Balance Trend V2\", \"col\": 12}}, {\"id\": \"1PWk18lDCd\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\u003cb\\u003eTin Finance Dashboard\\u003c/b\\u003e\", \"col\": 12}}, {\"id\": \"xznNCwhDXs\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gross Profit (MTD)\", \"col\": 6}}, {\"id\": \"twf1_7zuQZ\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Gross Profit Margin (MTD)\", \"col\": 6}}, {\"id\": \"vvfzVJqhmD\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Outstanding Receivable\", \"col\": 6}}, {\"id\": \"3p7LhvraWG\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Outstanding Payable\", \"col\": 6}}, {\"id\": \"app0b2M6Ej\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Sales Revenue\", \"col\": 6}}, {\"id\": \"_Z4eVFtMq6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Purchase Value\", \"col\": 6}}, {\"id\": \"TH33LmxFZc\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Cash Inflow\", \"col\": 6}}, {\"id\": \"JnCzVroOko\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Cash Outflow\", \"col\": 6}}, {\"id\": \"Mj5kZFUMo4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Gross Profit Trend\", \"col\": 12}}, {\"id\": \"ljEgY7Bjav\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h3\\\"\\u003e\\u003cb\\u003eWeight Management\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"KQy3eA0URx\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tin Weight Record\", \"col\": 12}}, {\"id\": \"PVa2oLSWV4\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\u003cspan class=\\\"h3\\\"\\u003e\\u003cb\\u003eStock Transactions\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"Rdsbg6PvFW\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Receipt\", \"col\": 6}}, {\"id\": \"cBCDHSbSh3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Note\", \"col\": 6}}, {\"id\": \"p2B5hr3GM7\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\u003cspan class=\\\"h3\\\"\\u003e\\u003cb\\u003eInventory Reports\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"75rJLBtj7c\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Ledger\", \"col\": 6}}, {\"id\": \"hlnQulBWWO\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Balance\", \"col\": 6}}, {\"id\": \"ZF51ByFqbf\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\u003cspan class=\\\"h3\\\"\\u003e\\u003cb\\u003eMaster Data\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"PqB0zvs_Ke\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Item\", \"col\": 6}}]",
+ "creation": "2026-12-13 15:02:52.810249",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "scale",
+ "idx": 3,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Tin Management",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-19 20:29:27.415706",
+ "modified_by": "Administrator",
+ "module": "Tin Management",
+ "name": "Tin Management",
+ "number_cards": [
+  {
+   "label": "Inventory Value",
+   "number_card_name": "Inventory Value"
+  },
+  {
+   "label": "Gross Profit (MTD)",
+   "number_card_name": "Gross Profit (MTD)"
+  },
+  {
+   "label": "Outstanding Receivable",
+   "number_card_name": "Outstanding Receivable"
+  },
+  {
+   "label": "Total Weighing Records",
+   "number_card_name": "Total Weighing Records"
+  },
+  {
+   "label": "Total Net Weight (Kg)",
+   "number_card_name": "Total Net Weight (Kg)"
+  },
+  {
+   "label": "Current Stock (Kg)",
+   "number_card_name": "Current Stock (Kg)"
+  },
+  {
+   "label": "Gross Profit Margin (MTD)",
+   "number_card_name": "Gross Profit Margin (MTD)"
+  },
+  {
+   "label": "Outstanding Payable",
+   "number_card_name": "Outstanding Payable"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 57.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Purchase Receipt",
+   "link_to": "Purchase Receipt",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Stock Ledger",
+   "link_to": "Stock Ledger",
+   "report_ref_doctype": "Stock Ledger Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Stock Balance",
+   "link_to": "Stock Balance",
+   "report_ref_doctype": "Stock Ledger Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Item",
+   "link_to": "Item",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Tin Weight Record",
+   "link_to": "Tin Weight Record",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Delivery Note",
+   "link_to": "Delivery Note",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Tin Management",
+ "type": "Workspace"
+}

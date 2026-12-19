@@ -8,6 +8,9 @@ from tin_management.services.weight_service import (
     calculate_net_weight,
     validate_weight,
 )
+from tin_management.services.weight_cancellation_service import (
+    validate_weight_cancellation,
+)
 
 
 class TinWeightRecord(Document):
@@ -26,3 +29,6 @@ class TinWeightRecord(Document):
             self.gross_weight,
             self.tare_weight
         )
+
+    def before_cancel(self):
+        validate_weight_cancellation(self)

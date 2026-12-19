@@ -1,0 +1,70 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-10 20:53:14.589265",
+  "name": "9mqve8ju9t",
+  "page": null,
+  "ref_doctype": "GL Entry",
+  "report": "UAE VAT 201",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-10 20:53:20.513400",
+  "name": "9ol8qbn927",
+  "page": null,
+  "ref_doctype": "GL Entry",
+  "report": "VAT Audit Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-17 08:50:32.809823",
+  "name": "kg89kvahk8",
+  "page": null,
+  "ref_doctype": "Stock Ledger Entry",
+  "report": "Stock Ledger",
+  "roles": [
+   {
+    "role": "Tin Warehouse Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-17 08:56:02.697853",
+  "name": "nnb4d5642q",
+  "page": null,
+  "ref_doctype": "Stock Ledger Entry",
+  "report": "Stock Balance",
+  "roles": [
+   {
+    "role": "Tin Warehouse Manager"
+   }
+  ]
+ }
+]

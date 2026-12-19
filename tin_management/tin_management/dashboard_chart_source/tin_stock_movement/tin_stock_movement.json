@@ -1,0 +1,13 @@
+{
+ "creation": "2026-12-15 19:12:36.870678",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "modified": "2026-12-15 19:12:36.870678",
+ "modified_by": "Administrator",
+ "module": "Tin Management",
+ "name": "Tin Stock Movement",
+ "owner": "Administrator",
+ "source_name": "Tin Stock Movement",
+ "timeseries": 1
+}

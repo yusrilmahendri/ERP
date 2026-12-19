@@ -51,3 +51,43 @@ class TestWeightService(UnitTestCase):
         result = calculate_net_weight(10.123, 1.111)
 
         self.assertAlmostEqual(result, 9.012, places=3)
+
+    def test_round_net_weight_up(self):
+        result = calculate_net_weight(
+            100.1239,
+            10.1111,
+        )
+
+        self.assertEqual(result, 90.013)
+
+    def test_round_net_weight_down(self):
+        result = calculate_net_weight(
+            100.1231,
+            10.1110,
+        )
+
+        self.assertEqual(result, 90.012)
+
+    def test_small_positive_weight(self):
+        result = calculate_net_weight(
+            1.0009,
+            1.0,
+        )
+
+        self.assertEqual(result, 0.001)
+
+    def test_weight_below_precision(self):
+        result = calculate_net_weight(
+            1.0001,
+            1.0,
+        )
+
+        self.assertEqual(result, 0.0)
+
+    def test_large_weight(self):
+        result = calculate_net_weight(
+            1000000.1239,
+            100.1111,
+        )
+
+        self.assertEqual(result, 999900.013)

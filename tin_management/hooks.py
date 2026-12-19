@@ -4,12 +4,47 @@ app_publisher = "Yusril Mahendri"
 app_description = "Tin Trading Management System for ERPNext"
 app_email = "yusrilmahendri.yusril@gmail.com"
 app_license = "mit"
-
+required_apps = ["erpnext"]
+before_install = (
+    "tin_management.setup.roles.setup_roles"
+)
+after_install = (
+    "tin_management.setup.custom_fields.setup_custom_fields"
+)
+after_migrate = (
+    "tin_management.setup.custom_fields.setup_custom_fields"
+)
+doctype_js = {
+    "Purchase Receipt": "public/js/stock_transaction.js",
+    "Delivery Note": "public/js/stock_transaction.js",
+}
+doc_events = {
+    "Purchase Receipt": {
+        "validate": (
+            "tin_management.events.stock_transaction."
+            "validate_weight_records"
+        )
+    },
+    "Delivery Note": {
+        "validate": (
+            "tin_management.events.stock_transaction."
+            "validate_weight_records"
+        )
+    }
+}
+add_to_apps_screen = [
+    {
+        "name": "tin_management",
+        "logo": "/assets/tin_management/images/logo.svg",
+        "title": "Tin Management",
+        "route": "/desk/tin-management",
+        "sequence_id": 30,
+    }
+]
 # Apps
 # ------------------
 
 # required_apps = []
-
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
 # 	{
@@ -36,7 +71,9 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/tin_management/css/tin_management.css"
 # app_include_js = "/assets/tin_management/js/tin_management.js"
-
+app_include_js = [
+    "/assets/tin_management/js/workspace.js"
+]
 # include js, css files in header of web template
 # web_include_css = "/assets/tin_management/css/tin_management.css"
 # web_include_js = "/assets/tin_management/js/tin_management.js"
@@ -279,3 +316,58 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# Fixtures
+# ------------------
+
+fixtures = [
+    {
+        "dt": "Dashboard Chart",
+        "filters": [
+            ["name", "in", [
+                "Inventory Balance Trend V2",
+                "Incoming & Outgoing Stock V2",
+                "Daily Weighing Volume",
+                "Weight Distribution by Item",
+                "Daily Sales Revenue",
+                "Daily Purchase Value",
+                "Daily Cash Inflow",
+                "Daily Cash Outflow",
+                "Daily Gross Profit Trend",
+            ]],
+            ["is_standard", "=", 0],
+        ],
+    },
+    {
+        "dt": "Number Card",
+        "filters": [
+            ["name", "in", [
+                "Inventory Value",
+                "Total Weighing Records",
+                "Total Net Weight (Kg)",
+                "Current Stock (Kg)",
+                "Outstanding Receivable",
+                "Outstanding Payable",
+                "Sales Revenue (MTD)",
+                "Total COGS (MTD)",
+                "Gross Profit (MTD)",
+                "Gross Profit Margin (MTD)",
+            ]],
+            ["is_standard", "=", 0],
+        ],
+    },
+]
+# Report Permissions
+
+fixtures += [
+    {
+        "dt": "Custom Role",
+        "filters": [
+            ["report", "in", [
+                "Stock Balance",
+                "Stock Ledger",
+                "VAT Audit Report",
+                "UAE VAT 201",
+            ]],
+        ],
+    },
+]

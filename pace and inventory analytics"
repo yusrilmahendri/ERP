@@ -1,0 +1,23 @@
+ tin_management/hooks.py                                                                        |  10 [32m+[m[31m-[m
+ tin_management/public/images/logo.svg                                                          |  11 [32m++[m
+ tin_management/tin_management/dashboard_chart/daily_weighing_volume/daily_weighing_volume.json |  36 [32m+++++[m
+ .../dashboard_chart/incoming_&_outgoing_stock_v2/incoming_&_outgoing_stock_v2.json             |  34 [32m+++++[m
+ .../tin_management/dashboard_chart/inventory_balance_trend_v2/inventory_balance_trend_v2.json  |  28 [32m++++[m
+ .../dashboard_chart/weight_distribution_by_item/weight_distribution_by_item.json               |  36 [32m+++++[m
+ tin_management/tin_management/dashboard_chart_source/__init__.py                               |   0
+ tin_management/tin_management/dashboard_chart_source/tin_inventory_balance/__init__.py         |   0
+ .../tin_management/dashboard_chart_source/tin_inventory_balance/tin_inventory_balance.js       |  31 [32m+++++[m
+ .../tin_management/dashboard_chart_source/tin_inventory_balance/tin_inventory_balance.json     |  13 [32m++[m
+ .../tin_management/dashboard_chart_source/tin_inventory_balance/tin_inventory_balance.py       | 334 [32m+++++++++++++++++++++++++++++++++++++++++++++++[m
+ tin_management/tin_management/dashboard_chart_source/tin_stock_movement/__init__.py            |   0
+ tin_management/tin_management/dashboard_chart_source/tin_stock_movement/tin_stock_movement.js  |  31 [32m+++++[m
+ .../tin_management/dashboard_chart_source/tin_stock_movement/tin_stock_movement.json           |  13 [32m++[m
+ tin_management/tin_management/dashboard_chart_source/tin_stock_movement/tin_stock_movement.py  | 163 [32m+++++++++++++++++++++++[m
+ tin_management/tin_management/doctype/tin_weight_record/tin_weight_record.json                 | 173 [32m++++++++++++[m[31m------------[m
+ tin_management/tin_management/number_card/current_stock_(kg)/current_stock_(kg).json           |  26 [32m++++[m
+ tin_management/tin_management/number_card/inventory_value/inventory_value.json                 |  26 [32m++++[m
+ tin_management/tin_management/number_card/total_net_weight_(kg)/total_net_weight_(kg).json     |  26 [32m++++[m
+ tin_management/tin_management/number_card/total_weighing_records/total_weighing_records.json   |  26 [32m++++[m
+ tin_management/tin_management/sidebar/tin_management/tin_management.json                       | 203 [32m++++++++++++++++++++++++++++[m
+ tin_management/tin_management/workspace/tin_management/tin_management.json                     | 115 [32m++++++++++++++++[m
+ 22 files changed, 1249 insertions(+), 86 deletions(-)
